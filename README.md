@@ -1,75 +1,75 @@
-# OpenFrame Overview
+Microwatt UART Logger: Extending Microwatt with Serial Communication
+📌 Project Overview
 
-The OpenFrame Project provides an empty harness chip that differs significantly from the Caravel and Caravan designs. Unlike Caravel and Caravan, which include integrated SoCs and additional features, OpenFrame offers only the essential padframe, providing users with a clean slate for their custom designs.
+This project extends the Microwatt open-source POWER CPU core by integrating a UART peripheral for serial communication. The goal is to demonstrate how Microwatt can be used in embedded applications such as sensor data logging and debugging.
 
-<img width="256" alt="Screenshot 2024-06-24 at 12 53 39 PM" src="https://github.com/efabless/openframe_timer_example/assets/67271180/ff58b58b-b9c8-4d5e-b9bc-bf344355fa80">
+By adding a Wishbone-based UART module, Microwatt will be able to:
 
-## Key Characteristics of OpenFrame
+Transmit messages to external systems (TX).
 
-1. **Minimalist Design:** 
-   - No integrated SoC or additional circuitry.
-   - Only includes the padframe, a power-on-reset circuit, and a digital ROM containing the 32-bit project ID.
+Optionally receive messages or sensor data (RX).
 
-2. **Padframe Compatibility:**
-   - The padframe design and pin placements match those of the Caravel and Caravan chips, ensuring compatibility and ease of transition between designs.
-   - Pin types are identical, with power and ground pins positioned similarly and the same power domains available.
+Enable real-world applications like sensor monitoring and lightweight communication.
 
-3. **Flexibility:**
-   - Provides full access to all GPIO controls.
-   - Maximizes the user project area, allowing for greater customization and integration of alternative SoCs or user-specific projects at the same hierarchy level.
+This project aligns with the hackathon theme “Microwatt for the open computing era” by showcasing how a simple I/O extension enables Microwatt to move beyond CPU-only demos into practical embedded use cases.
 
-4. **Simplified I/O:**
-   - Pins that previously connected to CPU functions (e.g., flash controller interface, SPI interface, UART) are now repurposed as general-purpose I/O, offering flexibility for various applications.
+🎯 Problem Statement
 
-The OpenFrame harness is ideal for those looking to implement custom SoCs or integrate user projects without the constraints of an existing SoC.
+“Design and integrate a UART peripheral with the Microwatt CPU core to enable serial data communication for sensor data logging and debugging.”
 
-## Features
+🔑 Key Features
 
-1. 44 configurable GPIOs.
-2. User area of approximately 15mm².
-3. Supports digital, analog, or mixed-signal designs.
+UART TX module integrated with Microwatt via Wishbone bus.
 
-# openframe_timer_example
+Memory-mapped UART register (example: 0xC0000000) for easy CPU access.
 
-This example implements a simple timer and connects it to the GPIOs.
+C program running on Microwatt that sends messages over UART.
 
-## Installation and Setup
+Testbench that verifies UART waveform (start bit → 8 data bits → stop bit).
 
-First, clone the repository:
+Documentation and reproducible design flow with open-source tools.
 
-```bash
-git clone https://github.com/efabless/openframe_timer_example.git
-cd openframe_timer_example
-```
+🛠️ Tools & Technologies
 
-Then, download all dependencies:
+Microwatt CPU Core (repo
+)
 
-```bash
-make setup
-```
+VHDL/Verilog for UART design
 
-## Hardening the Design
+GHDL, Yosys, Verilator, GTKWave (simulation/synthesis)
 
-In this example, we will harden the timer. You will need to harden your own design similarly.
+OpenLane chipIgnite flow for SKY130 implementation
 
-```bash
-make user_proj_timer
-```
+GCC for POWER to compile C programs for Microwatt
 
-Once you have hardened your design, integrate it into the OpenFrame wrapper:
+📂 Project Structure (to be updated)
+microwatt-uart-logger/
+│── rtl/                 # UART Verilog/VHDL code
+│── tb/                  # Testbenches
+│── sw/                  # C programs compiled for Microwatt
+│── docs/                # Documentation, block diagrams, waveforms
+│── openlane/            # OpenLane config for reproducibility
+│── README.md            # Project description (this file)
+│── LICENSE              # Open-source license (MIT/Apache2)
 
-```bash
-make openframe_project_wrapper
-```
+✅ Deliverables
 
-## Important Notes
+UART peripheral RTL code + integration with Microwatt.
 
-1. **Connecting to Power:**
-   - Ensure your design is connected to power using the power pins on the wrapper.
-   - Use the `vccd1_connection` and `vssd1_connection` macros, which contain the necessary vias and nets for power connections.
+Testbenches demonstrating TX (and RX if time permits).
 
-2. **Flattening the Design:**
-   - If you plan to flatten your design within the `openframe_project_wrapper`, do not buffer the analog pins using standard cells.
+Constraints and STA setup for reproducibility.
 
-3. **Running Custom Steps:**
-   - Execute the custom step in OpenLane that copies the power pins from the template DEF. If this step is skipped, the precheck will fail, and your design will not be powered.
+Open-source repo with documentation and license.
+
+Demo video + screenshots showing UART logging in simulation.
+
+📊 Expected Results
+
+Successful transmission of serial data (e.g., "Hello Microwatt UART!").
+
+Verified UART waveform in simulation (start, data, stop bits).
+
+Reproducible flow for synthesis and OpenLane.
+
+Open-source implementation available for the community.
