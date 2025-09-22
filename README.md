@@ -1,5 +1,5 @@
 Microwatt UART Logger: Extending Microwatt with Serial Communication
-📌 Project Overview
+ Project Overview
 
 This project extends the Microwatt open-source POWER CPU core by integrating a UART peripheral for serial communication. The goal is to demonstrate how Microwatt can be used in embedded applications such as sensor data logging and debugging.
 
@@ -13,11 +13,11 @@ Enable real-world applications like sensor monitoring and lightweight communicat
 
 This project aligns with the hackathon theme “Microwatt for the open computing era” by showcasing how a simple I/O extension enables Microwatt to move beyond CPU-only demos into practical embedded use cases.
 
-🎯 Problem Statement
+Problem Statement
 
 “Design and integrate a UART peripheral with the Microwatt CPU core to enable serial data communication for sensor data logging and debugging.”
 
-🔑 Key Features
+Key Features
 
 UART TX module integrated with Microwatt via Wishbone bus.
 
@@ -29,7 +29,7 @@ Testbench that verifies UART waveform (start bit → 8 data bits → stop bit).
 
 Documentation and reproducible design flow with open-source tools.
 
-🛠️ Tools & Technologies
+ Tools & Technologies
 
 Microwatt CPU Core (repo
 )
@@ -42,7 +42,7 @@ OpenLane chipIgnite flow for SKY130 implementation
 
 GCC for POWER to compile C programs for Microwatt
 
-📂 Project Structure (to be updated)
+ Project Structure (to be updated)
 microwatt-uart-logger/
 │── rtl/                 # UART Verilog/VHDL code
 │── tb/                  # Testbenches
@@ -52,7 +52,7 @@ microwatt-uart-logger/
 │── README.md            # Project description (this file)
 │── LICENSE              # Open-source license (MIT/Apache2)
 
-✅ Deliverables
+ Deliverables
 
 UART peripheral RTL code + integration with Microwatt.
 
@@ -64,7 +64,7 @@ Open-source repo with documentation and license.
 
 Demo video + screenshots showing UART logging in simulation.
 
-📊 Expected Results
+ Expected Results
 
 Successful transmission of serial data (e.g., "Hello Microwatt UART!").
 
